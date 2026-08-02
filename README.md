@@ -5,6 +5,8 @@
 
 **One bass DI, rebuilt into a whole session — free.** AU / VST3 / Standalone for macOS, Windows and Linux.
 
+![Box of Bass](assets/box-of-bass.png)
+
 **⬇️ [Download the latest release](https://github.com/boxofrules/box-of-bass/releases/latest)** · **[Full plugin page, docs and FAQ](https://boxofrules.com/plugins/box-of-bass?utm_source=github&utm_medium=readme&utm_campaign=box-of-bass)**
 
 Drop it on a bass DI and it splits the signal into parallel voiced layers — sub, clean cabs, drive mics, rooms — each from a real Box of Rules studio capture, blended back into one apparent instrument. Drive stage with drive / release / sustain / saturation, master EQ, stereo widener, per-strip headroom pads, room feed selection, SIMPLE and GUITAR modes, and the band's own *Tax Wealth, Not Work* tones as built-in presets.
