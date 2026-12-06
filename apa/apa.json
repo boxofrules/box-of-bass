@@ -1,0 +1,513 @@
+{
+  "$schema": "https://raw.githubusercontent.com/sournd/open-plugin-analytics/main/schema/apa.schema.json",
+  "spec": "0.1",
+  "products": {
+    "box-of-bass": {
+      "name": "Box Of Bass",
+      "description": "Studio bass from one DI: eight voicings, drive and rooms. A plug-in (AU, VST3, standalone) and an add-on for LUNA.",
+      "url": "https://plugins.boxofrules.com/plugins/box-of-bass"
+    }
+  },
+  "groups": {
+    "sound": {
+      "label": "Sound",
+      "description": "Shaping the bass: modes, sources and the tools around the faders."
+    },
+    "presets": {
+      "label": "Presets",
+      "description": "Loading, saving and sharing presets."
+    },
+    "view": {
+      "label": "View",
+      "description": "How the window is laid out."
+    },
+    "links": {
+      "label": "Links",
+      "description": "Links out of the product: manual, socials, support, updates."
+    },
+    "link": {
+      "label": "Link between instances",
+      "description": "Instances that follow one master."
+    },
+    "privacy": {
+      "label": "Privacy",
+      "description": "The statistics switch and what sits beside it."
+    },
+    "health": {
+      "label": "Health",
+      "description": "Load, audio set-up and settings snapshots."
+    }
+  },
+  "events": {
+    "control_changed": {
+      "label": "Control moved",
+      "description": "The person moved a control by hand. At most one a minute for each control.",
+      "props": {
+        "control": {}
+      }
+    },
+    "panel_opened": {
+      "label": "Panel opened",
+      "props": {
+        "panel": {}
+      }
+    },
+    "panel_closed": {
+      "label": "Panel closed",
+      "props": {
+        "panel": {},
+        "seconds": {}
+      }
+    },
+    "preset_loaded": {
+      "label": "Preset loaded",
+      "description": "Factory and artist presets carry their name; a person's own preset, a file or a link only says it was theirs.",
+      "group": "presets",
+      "props": {
+        "preset": {},
+        "source": {}
+      }
+    },
+    "update_offered": {
+      "label": "Update check",
+      "description": "The plug-in checked for an update, at most every 12 hours. found is 1 when a newer release was offered.",
+      "group": "links",
+      "props": {
+        "found": {},
+        "to": {}
+      }
+    },
+    "perf_sample": {
+      "label": "Load sample",
+      "description": "Hourly: the processor load and dropouts the SYS panel shows.",
+      "group": "health",
+      "props": {
+        "cpu_pct": {},
+        "xruns": {}
+      }
+    },
+    "audio_context": {
+      "label": "Audio set-up",
+      "group": "health",
+      "props": {
+        "sample_rate": {},
+        "block_size": {},
+        "channels": {}
+      }
+    },
+    "config_snapshot": {
+      "label": "Settings snapshot",
+      "description": "Hourly: how the instance is set. The keys are listed in controls.json.",
+      "group": "health",
+      "props": {
+        "di_g": {},
+        "di_m": {},
+        "di_pad": {},
+        "sub_g": {},
+        "sub_m": {},
+        "sub_pad": {},
+        "lowcln1_g": {},
+        "lowcln1_m": {},
+        "lowcln1_pad": {},
+        "lowcln2_g": {},
+        "lowcln2_m": {},
+        "lowcln2_pad": {},
+        "lofx57_g": {},
+        "lofx57_m": {},
+        "lofx57_pad": {},
+        "lofx57_fz": {},
+        "lofx57_ty": {},
+        "lofx421_g": {},
+        "lofx421_m": {},
+        "lofx421_pad": {},
+        "lofx421_fz": {},
+        "lofx421_ty": {},
+        "lofxtwt_g": {},
+        "lofxtwt_m": {},
+        "lofxtwt_pad": {},
+        "lofxtwt_fz": {},
+        "lofxtwt_ty": {},
+        "roomnear_g": {},
+        "roomnear_m": {},
+        "roomnear_pad": {},
+        "roomnear_src": {},
+        "roomfar_g": {},
+        "roomfar_m": {},
+        "roomfar_pad": {},
+        "roomfar_src": {},
+        "eq_lshelf": {},
+        "eq_lshelf_f": {},
+        "eq_low": {},
+        "eq_low_f": {},
+        "eq_lomid": {},
+        "eq_lomid_f": {},
+        "eq_himid": {},
+        "eq_himid_f": {},
+        "eq_high": {},
+        "eq_high_f": {},
+        "eq_hshelf": {},
+        "eq_hshelf_f": {},
+        "drive_amt": {},
+        "drive_rel": {},
+        "drive_sus": {},
+        "drive_imp": {},
+        "fx_sat": {},
+        "feel": {},
+        "tone": {},
+        "in_g": {},
+        "out_g": {},
+        "glue": {},
+        "width": {},
+        "guitar": {},
+        "input_src": {},
+        "link": {},
+        "analyzer": {},
+        "fmt": {},
+        "view": {
+          "description": "The view this instance runs in."
+        },
+        "preset": {
+          "label": "Last preset",
+          "description": "Arrives as \"other\" on this project. Use preset_loaded for presets."
+        }
+      }
+    },
+    "analyzer_mode": {
+      "label": "Analyser mode",
+      "description": "The analyser mode the person landed on.",
+      "group": "sound",
+      "since": "1.4.0",
+      "props": {
+        "mode": {
+          "values": {
+            "off": "Off",
+            "all": "All",
+            "pre": "Pre",
+            "post": "Post"
+          }
+        }
+      }
+    },
+    "input_src_changed": {
+      "label": "Input source changed",
+      "group": "sound",
+      "props": {
+        "mode": {
+          "values": {
+            "track": "Track",
+            "ext": "External",
+            "auto": "Auto"
+          }
+        }
+      }
+    },
+    "guitar_mode_engaged": {
+      "label": "Guitar mode on",
+      "description": "Guitar mode (octave down) switched on.",
+      "group": "sound"
+    },
+    "optimise_phase_used": {
+      "label": "Phase optimised",
+      "description": "The person ran the phase optimiser.",
+      "group": "sound",
+      "props": {
+        "gain_db": {}
+      }
+    },
+    "ab_reference_used": {
+      "label": "A/B reference on",
+      "group": "sound"
+    },
+    "tone_window_opened": {
+      "label": "Tone window opened",
+      "group": "sound"
+    },
+    "preset_failed": {
+      "label": "Preset failed",
+      "description": "A preset from a link or a file did not load. The reason is one of our own sentences.",
+      "group": "presets",
+      "props": {
+        "type": {},
+        "reason": {
+          "label": "Reason",
+          "values": {
+            "No preset values in that JSON.": "No preset values in the file",
+            "That doesn't look like a link.": "Not a link",
+            "not a preset": "Not a preset file"
+          }
+        }
+      }
+    },
+    "preset_menu": {
+      "label": "Preset menu",
+      "group": "presets",
+      "props": {
+        "action": {
+          "values": {
+            "save": "Save",
+            "save_cancelled": "Save cancelled",
+            "load_url": "Load from a link",
+            "load_file": "Load from a file"
+          }
+        }
+      }
+    },
+    "preset_saved": {
+      "label": "Preset saved",
+      "description": "A person saved their own preset. Never the name.",
+      "group": "presets"
+    },
+    "view_mode_changed": {
+      "label": "View switched",
+      "group": "view",
+      "props": {
+        "mode": {
+          "values": {
+            "simple": "Simple",
+            "expert": "Expert"
+          }
+        }
+      }
+    },
+    "default_view_changed": {
+      "label": "Default view set",
+      "description": "The view new instances open in.",
+      "group": "view",
+      "props": {
+        "mode": {
+          "values": {
+            "simple": "Simple",
+            "expert": "Expert"
+          }
+        }
+      }
+    },
+    "view_changed": {
+      "label": "View switched (LUNA)",
+      "description": "The LUNA add-on's simple or full panel.",
+      "group": "view",
+      "props": {
+        "view": {}
+      }
+    },
+    "row_hidden": {
+      "label": "Row hidden (LUNA)",
+      "description": "A channel hidden from the add-on panel. It keeps playing.",
+      "group": "view",
+      "props": {
+        "row": {}
+      }
+    },
+    "row_shown": {
+      "label": "Row shown (LUNA)",
+      "group": "view",
+      "props": {
+        "row": {}
+      }
+    },
+    "instance_switched": {
+      "label": "Instance switched (LUNA)",
+      "description": "The add-on moved to another Box Of Bass on the track.",
+      "group": "view",
+      "props": {
+        "count": {}
+      }
+    },
+    "link_click": {
+      "label": "Link opened",
+      "description": "A link in the plug-in or the add-on, by its name.",
+      "group": "links",
+      "props": {
+        "target": {}
+      }
+    },
+    "support_nudge": {
+      "label": "Support nudge",
+      "description": "The every-20th-open support card.",
+      "group": "links",
+      "props": {
+        "action": {
+          "values": {
+            "shown": "Shown",
+            "support": "Support chosen",
+            "later": "Not now",
+            "never": "Don't show again"
+          }
+        }
+      }
+    },
+    "link_engaged": {
+      "label": "Link on",
+      "description": "This instance now follows a master.",
+      "group": "link"
+    },
+    "link_master_claimed": {
+      "label": "Master claimed",
+      "description": "This instance became the master others follow.",
+      "group": "link"
+    },
+    "stats_copied": {
+      "label": "Install ID copied",
+      "description": "The person copied their Install ID from the SYS panel.",
+      "group": "privacy"
+    }
+  },
+  "props": {
+    "panel": {
+      "label": "Panel",
+      "type": "string",
+      "values": {
+        "sys": "SYS",
+        "phase": "Phase",
+        "listen": "Listen",
+        "open-stats": "Sharing question",
+        "settings": "Settings (LUNA)"
+      }
+    },
+    "seconds": {
+      "label": "Seconds open",
+      "type": "number",
+      "unit": "seconds",
+      "summary": "average"
+    },
+    "preset": {
+      "label": "Preset",
+      "type": "string",
+      "description": "Factory and artist presets by name."
+    },
+    "source": {
+      "label": "Source",
+      "type": "string",
+      "values": {
+        "factory": "Factory or artist",
+        "user": "Their own, a file or a link"
+      }
+    },
+    "found": {
+      "label": "Newer release",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "Up to date",
+        "1": "Update offered"
+      }
+    },
+    "to": {
+      "label": "Latest version",
+      "type": "string"
+    },
+    "cpu_pct": {
+      "label": "Processor load",
+      "type": "number",
+      "unit": "percent",
+      "summary": "average"
+    },
+    "xruns": {
+      "label": "Dropouts",
+      "type": "number",
+      "summary": "sum"
+    },
+    "sample_rate": {
+      "label": "Sample rate",
+      "type": "number",
+      "unit": "hz",
+      "summary": "breakdown"
+    },
+    "block_size": {
+      "label": "Block size",
+      "type": "number",
+      "unit": "samples",
+      "summary": "breakdown"
+    },
+    "channels": {
+      "label": "Channels",
+      "type": "number",
+      "summary": "breakdown"
+    },
+    "mode": {
+      "label": "Mode",
+      "type": "string"
+    },
+    "gain_db": {
+      "label": "Gain change",
+      "type": "string",
+      "description": "Arrives as \"other\" on this project: the plug-in sends it as text."
+    },
+    "type": {
+      "label": "From",
+      "type": "string",
+      "values": {
+        "url": "A link",
+        "file": "A file"
+      }
+    },
+    "action": {
+      "label": "Action",
+      "type": "string"
+    },
+    "view": {
+      "label": "View",
+      "type": "string",
+      "values": {
+        "simple": "Simple",
+        "full": "Full",
+        "expert": "Expert"
+      }
+    },
+    "row": {
+      "label": "Row",
+      "type": "string",
+      "values": {
+        "di": "DI (raw)",
+        "drive": "Drive",
+        "sub": "Sub",
+        "lowcln1": "Clean 15\"",
+        "lowcln2": "Clean 12\"",
+        "lofx57": "FX 57",
+        "lofx421": "FX 421",
+        "lofxtwt": "FX tweeter",
+        "roomnear": "Room near",
+        "roomfar": "Room far"
+      }
+    },
+    "count": {
+      "label": "Instances on the track",
+      "type": "number",
+      "summary": "breakdown"
+    },
+    "target": {
+      "label": "Link",
+      "type": "string",
+      "values": {
+        "privacy": "Privacy policy",
+        "apa-terms": "Audio Plugin Analytics terms",
+        "privacy-open-stats": "Privacy policy (sharing question)",
+        "listen-spotify": "Listen: Spotify",
+        "listen-apple": "Listen: Apple Music",
+        "listen-youtube": "Listen: YouTube",
+        "listen-menu": "Listen menu",
+        "instagram": "Instagram",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "spotify": "Spotify",
+        "apple-music": "Apple Music",
+        "apple": "Apple Music",
+        "site": "Box Of Rules site",
+        "feedback": "Ideas",
+        "idea": "Ideas",
+        "survey": "Listener survey",
+        "ear": "Listener survey",
+        "docs": "Manual",
+        "book": "Manual",
+        "update-download": "Update download",
+        "support": "Support"
+      }
+    }
+  },
+  "channels": {
+    "musehub": "MuseHub"
+  },
+  "parts": [
+    "controls.json"
+  ]
+}

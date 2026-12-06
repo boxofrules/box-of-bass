@@ -1,0 +1,604 @@
+{
+  "$schema": "https://raw.githubusercontent.com/sournd/open-plugin-analytics/main/schema/apa-part.schema.json",
+  "props": {
+    "control": {
+      "label": "Control",
+      "type": "string",
+      "description": "Parameter IDs, as the plug-in and the LUNA add-on send them in control_changed.",
+      "values": {
+        "di_gain": "DI (raw) gain",
+        "di_mute": "DI (raw) mute",
+        "di_solo": "DI (raw) solo",
+        "di_pan": "DI (raw) pan",
+        "di_phase": "DI (raw) phase",
+        "di_pad": "DI (raw) pad",
+        "di_duck": "DI (raw) sidechain (unused)",
+        "sub_gain": "Sub gain",
+        "sub_mute": "Sub mute",
+        "sub_solo": "Sub solo",
+        "sub_pan": "Sub pan",
+        "sub_phase": "Sub phase",
+        "sub_pad": "Sub pad",
+        "sub_duck": "Sub sidechain (unused)",
+        "lowcln1_gain": "Clean 15\" gain",
+        "lowcln1_mute": "Clean 15\" mute",
+        "lowcln1_solo": "Clean 15\" solo",
+        "lowcln1_pan": "Clean 15\" pan",
+        "lowcln1_phase": "Clean 15\" phase",
+        "lowcln1_pad": "Clean 15\" pad",
+        "lowcln1_duck": "Clean 15\" sidechain (unused)",
+        "lowcln2_gain": "Clean 12\" gain",
+        "lowcln2_mute": "Clean 12\" mute",
+        "lowcln2_solo": "Clean 12\" solo",
+        "lowcln2_pan": "Clean 12\" pan",
+        "lowcln2_phase": "Clean 12\" phase",
+        "lowcln2_pad": "Clean 12\" pad",
+        "lowcln2_duck": "Clean 12\" sidechain (unused)",
+        "lofx57_gain": "FX 57 gain",
+        "lofx57_mute": "FX 57 mute",
+        "lofx57_solo": "FX 57 solo",
+        "lofx57_pan": "FX 57 pan",
+        "lofx57_phase": "FX 57 phase",
+        "lofx57_pad": "FX 57 pad",
+        "lofx57_duck": "FX 57 sidechain (unused)",
+        "lofx57_fuzz": "FX 57 drive on",
+        "lofx57_drivetype": "FX 57 drive type",
+        "lofx421_gain": "FX 421 gain",
+        "lofx421_mute": "FX 421 mute",
+        "lofx421_solo": "FX 421 solo",
+        "lofx421_pan": "FX 421 pan",
+        "lofx421_phase": "FX 421 phase",
+        "lofx421_pad": "FX 421 pad",
+        "lofx421_duck": "FX 421 sidechain (unused)",
+        "lofx421_fuzz": "FX 421 drive on",
+        "lofx421_drivetype": "FX 421 drive type",
+        "lofxtwt_gain": "FX tweeter gain",
+        "lofxtwt_mute": "FX tweeter mute",
+        "lofxtwt_solo": "FX tweeter solo",
+        "lofxtwt_pan": "FX tweeter pan",
+        "lofxtwt_phase": "FX tweeter phase",
+        "lofxtwt_pad": "FX tweeter pad",
+        "lofxtwt_duck": "FX tweeter sidechain (unused)",
+        "lofxtwt_fuzz": "FX tweeter drive on",
+        "lofxtwt_drivetype": "FX tweeter drive type",
+        "roomnear_gain": "Room near gain",
+        "roomnear_mute": "Room near mute",
+        "roomnear_solo": "Room near solo",
+        "roomnear_pan": "Room near pan",
+        "roomnear_phase": "Room near phase",
+        "roomnear_pad": "Room near pad",
+        "roomnear_duck": "Room near sidechain (unused)",
+        "roomnear_src_sub": "Room near fed by Sub",
+        "roomnear_src_lowcln1": "Room near fed by Clean 15\"",
+        "roomnear_src_lowcln2": "Room near fed by Clean 12\"",
+        "roomnear_src_lofx57": "Room near fed by FX 57",
+        "roomnear_src_lofx421": "Room near fed by FX 421",
+        "roomnear_src_lofxtwt": "Room near fed by FX tweeter",
+        "roomfar_gain": "Room far gain",
+        "roomfar_mute": "Room far mute",
+        "roomfar_solo": "Room far solo",
+        "roomfar_pan": "Room far pan",
+        "roomfar_phase": "Room far phase",
+        "roomfar_pad": "Room far pad",
+        "roomfar_duck": "Room far sidechain (unused)",
+        "roomfar_src_sub": "Room far fed by Sub",
+        "roomfar_src_lowcln1": "Room far fed by Clean 15\"",
+        "roomfar_src_lowcln2": "Room far fed by Clean 12\"",
+        "roomfar_src_lofx57": "Room far fed by FX 57",
+        "roomfar_src_lofx421": "Room far fed by FX 421",
+        "roomfar_src_lofxtwt": "Room far fed by FX tweeter",
+        "in_gain": "Input gain",
+        "out_gain": "Output gain",
+        "glue": "Glue",
+        "width": "Width",
+        "tone": "Tone",
+        "feel": "Feel",
+        "drive_amt": "Fuzz drive",
+        "drive_rel": "Fuzz release",
+        "drive_sustain": "Fuzz sustain",
+        "drive_imp": "Fuzz impedance",
+        "fx_sat": "FX saturate",
+        "analyzer": "Analyser",
+        "guitar_mode": "Guitar mode",
+        "input_src": "Input source",
+        "link_on": "Link",
+        "link_master": "Link master",
+        "link_mutesolo": "Link mute and solo",
+        "link_drive": "Link drive",
+        "link_faders": "Link faders",
+        "link_controls": "Link controls",
+        "preset_load": "Preset (host parameter)",
+        "eq_lshelf": "EQ low shelf",
+        "eq_lshelf_freq": "EQ low shelf frequency",
+        "eq_low": "EQ low",
+        "eq_low_freq": "EQ low frequency",
+        "eq_lomid": "EQ low mid",
+        "eq_lomid_freq": "EQ low mid frequency",
+        "eq_himid": "EQ high mid",
+        "eq_himid_freq": "EQ high mid frequency",
+        "eq_high": "EQ high",
+        "eq_high_freq": "EQ high frequency",
+        "eq_hshelf": "EQ high shelf",
+        "eq_hshelf_freq": "EQ high shelf frequency"
+      }
+    },
+    "di_g": {
+      "label": "DI (raw) gain",
+      "type": "number",
+      "unit": "db",
+      "summary": "average"
+    },
+    "di_m": {
+      "label": "DI (raw) muted",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "Playing",
+        "1": "Muted"
+      }
+    },
+    "di_pad": {
+      "label": "DI (raw) pad",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "-30 dB",
+        "1": "-12 dB",
+        "2": "0 dB"
+      }
+    },
+    "sub_g": {
+      "label": "Sub gain",
+      "type": "number",
+      "unit": "db",
+      "summary": "average"
+    },
+    "sub_m": {
+      "label": "Sub muted",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "Playing",
+        "1": "Muted"
+      }
+    },
+    "sub_pad": {
+      "label": "Sub pad",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "-30 dB",
+        "1": "-12 dB",
+        "2": "0 dB"
+      }
+    },
+    "lowcln1_g": {
+      "label": "Clean 15\" gain",
+      "type": "number",
+      "unit": "db",
+      "summary": "average"
+    },
+    "lowcln1_m": {
+      "label": "Clean 15\" muted",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "Playing",
+        "1": "Muted"
+      }
+    },
+    "lowcln1_pad": {
+      "label": "Clean 15\" pad",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "-30 dB",
+        "1": "-12 dB",
+        "2": "0 dB"
+      }
+    },
+    "lowcln2_g": {
+      "label": "Clean 12\" gain",
+      "type": "number",
+      "unit": "db",
+      "summary": "average"
+    },
+    "lowcln2_m": {
+      "label": "Clean 12\" muted",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "Playing",
+        "1": "Muted"
+      }
+    },
+    "lowcln2_pad": {
+      "label": "Clean 12\" pad",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "-30 dB",
+        "1": "-12 dB",
+        "2": "0 dB"
+      }
+    },
+    "lofx57_g": {
+      "label": "FX 57 gain",
+      "type": "number",
+      "unit": "db",
+      "summary": "average"
+    },
+    "lofx57_m": {
+      "label": "FX 57 muted",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "Playing",
+        "1": "Muted"
+      }
+    },
+    "lofx57_pad": {
+      "label": "FX 57 pad",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "-30 dB",
+        "1": "-12 dB",
+        "2": "0 dB"
+      }
+    },
+    "lofx57_fz": {
+      "label": "FX 57 drive",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    "lofx57_ty": {
+      "label": "FX 57 drive type",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "Fuzz",
+        "1": "Dist",
+        "2": "Blend fuzz to dist",
+        "3": "Blend dist to fuzz"
+      }
+    },
+    "lofx421_g": {
+      "label": "FX 421 gain",
+      "type": "number",
+      "unit": "db",
+      "summary": "average"
+    },
+    "lofx421_m": {
+      "label": "FX 421 muted",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "Playing",
+        "1": "Muted"
+      }
+    },
+    "lofx421_pad": {
+      "label": "FX 421 pad",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "-30 dB",
+        "1": "-12 dB",
+        "2": "0 dB"
+      }
+    },
+    "lofx421_fz": {
+      "label": "FX 421 drive",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    "lofx421_ty": {
+      "label": "FX 421 drive type",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "Fuzz",
+        "1": "Dist",
+        "2": "Blend fuzz to dist",
+        "3": "Blend dist to fuzz"
+      }
+    },
+    "lofxtwt_g": {
+      "label": "FX tweeter gain",
+      "type": "number",
+      "unit": "db",
+      "summary": "average"
+    },
+    "lofxtwt_m": {
+      "label": "FX tweeter muted",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "Playing",
+        "1": "Muted"
+      }
+    },
+    "lofxtwt_pad": {
+      "label": "FX tweeter pad",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "-30 dB",
+        "1": "-12 dB",
+        "2": "0 dB"
+      }
+    },
+    "lofxtwt_fz": {
+      "label": "FX tweeter drive",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    "lofxtwt_ty": {
+      "label": "FX tweeter drive type",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "Fuzz",
+        "1": "Dist",
+        "2": "Blend fuzz to dist",
+        "3": "Blend dist to fuzz"
+      }
+    },
+    "roomnear_g": {
+      "label": "Room near gain",
+      "type": "number",
+      "unit": "db",
+      "summary": "average"
+    },
+    "roomnear_m": {
+      "label": "Room near muted",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "Playing",
+        "1": "Muted"
+      }
+    },
+    "roomnear_pad": {
+      "label": "Room near pad",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "-30 dB",
+        "1": "-12 dB",
+        "2": "0 dB"
+      }
+    },
+    "roomnear_src": {
+      "label": "Room near feeds",
+      "type": "number",
+      "description": "Which voicings feed this room, as bits: 1 Sub, 2 Clean 15\", 4 Clean 12\", 8 FX 57, 16 FX 421, 32 FX tweeter.",
+      "summary": "breakdown"
+    },
+    "roomfar_g": {
+      "label": "Room far gain",
+      "type": "number",
+      "unit": "db",
+      "summary": "average"
+    },
+    "roomfar_m": {
+      "label": "Room far muted",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "Playing",
+        "1": "Muted"
+      }
+    },
+    "roomfar_pad": {
+      "label": "Room far pad",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "-30 dB",
+        "1": "-12 dB",
+        "2": "0 dB"
+      }
+    },
+    "roomfar_src": {
+      "label": "Room far feeds",
+      "type": "number",
+      "description": "Which voicings feed this room, as bits: 1 Sub, 2 Clean 15\", 4 Clean 12\", 8 FX 57, 16 FX 421, 32 FX tweeter.",
+      "summary": "breakdown"
+    },
+    "eq_lshelf": {
+      "label": "EQ low shelf",
+      "type": "number",
+      "unit": "db",
+      "summary": "average"
+    },
+    "eq_lshelf_f": {
+      "label": "EQ low shelf frequency",
+      "type": "number",
+      "unit": "hz",
+      "summary": "breakdown"
+    },
+    "eq_low": {
+      "label": "EQ low",
+      "type": "number",
+      "unit": "db",
+      "summary": "average"
+    },
+    "eq_low_f": {
+      "label": "EQ low frequency",
+      "type": "number",
+      "unit": "hz",
+      "summary": "breakdown"
+    },
+    "eq_lomid": {
+      "label": "EQ low mid",
+      "type": "number",
+      "unit": "db",
+      "summary": "average"
+    },
+    "eq_lomid_f": {
+      "label": "EQ low mid frequency",
+      "type": "number",
+      "unit": "hz",
+      "summary": "breakdown"
+    },
+    "eq_himid": {
+      "label": "EQ high mid",
+      "type": "number",
+      "unit": "db",
+      "summary": "average"
+    },
+    "eq_himid_f": {
+      "label": "EQ high mid frequency",
+      "type": "number",
+      "unit": "hz",
+      "summary": "breakdown"
+    },
+    "eq_high": {
+      "label": "EQ high",
+      "type": "number",
+      "unit": "db",
+      "summary": "average"
+    },
+    "eq_high_f": {
+      "label": "EQ high frequency",
+      "type": "number",
+      "unit": "hz",
+      "summary": "breakdown"
+    },
+    "eq_hshelf": {
+      "label": "EQ high shelf",
+      "type": "number",
+      "unit": "db",
+      "summary": "average"
+    },
+    "eq_hshelf_f": {
+      "label": "EQ high shelf frequency",
+      "type": "number",
+      "unit": "hz",
+      "summary": "breakdown"
+    },
+    "drive_amt": {
+      "label": "Fuzz drive",
+      "type": "number",
+      "unit": "percent",
+      "summary": "average"
+    },
+    "drive_rel": {
+      "label": "Fuzz release",
+      "type": "number",
+      "unit": "ms",
+      "summary": "average"
+    },
+    "drive_sus": {
+      "label": "Fuzz sustain",
+      "type": "number",
+      "unit": "percent",
+      "summary": "average"
+    },
+    "drive_imp": {
+      "label": "Fuzz impedance",
+      "type": "number",
+      "description": "Added in 1.4.",
+      "unit": "percent",
+      "summary": "average"
+    },
+    "fx_sat": {
+      "label": "FX saturate",
+      "type": "number",
+      "unit": "percent",
+      "summary": "average"
+    },
+    "feel": {
+      "label": "Feel",
+      "type": "number",
+      "unit": "percent",
+      "summary": "average"
+    },
+    "tone": {
+      "label": "Tone",
+      "type": "number",
+      "unit": "percent",
+      "summary": "average"
+    },
+    "in_g": {
+      "label": "Input gain",
+      "type": "number",
+      "unit": "db",
+      "summary": "average"
+    },
+    "out_g": {
+      "label": "Output gain",
+      "type": "number",
+      "unit": "db",
+      "summary": "average"
+    },
+    "glue": {
+      "label": "Glue",
+      "type": "number",
+      "summary": "average"
+    },
+    "width": {
+      "label": "Width",
+      "type": "number",
+      "unit": "percent",
+      "summary": "average"
+    },
+    "guitar": {
+      "label": "Guitar mode",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    "input_src": {
+      "label": "Input source",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "Track",
+        "1": "External",
+        "2": "Auto"
+      }
+    },
+    "link": {
+      "label": "Link",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "Off",
+        "1": "Following",
+        "2": "Master"
+      }
+    },
+    "analyzer": {
+      "label": "Analyser",
+      "type": "number",
+      "summary": "breakdown",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    "fmt": {
+      "label": "Plug-in format",
+      "type": "string",
+      "description": "Arrives as \"other\": the format already travels in the batch context."
+    }
+  }
+}
