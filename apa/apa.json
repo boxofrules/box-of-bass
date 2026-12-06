@@ -5,7 +5,30 @@
     "box-of-bass": {
       "name": "Box Of Bass",
       "description": "Studio bass from one DI: eight voicings, drive and rooms. A plug-in (AU, VST3, standalone) and an add-on for LUNA.",
-      "url": "https://plugins.boxofrules.com/plugins/box-of-bass"
+      "url": "https://plugins.boxofrules.com/plugins/box-of-bass",
+      "icon": "icon.png",
+      "images": [
+        {
+          "file": "images/main.png",
+          "alt": "The Box Of Bass interface, main view.",
+          "caption": "Main view"
+        },
+        {
+          "file": "images/simple.png",
+          "alt": "Box Of Bass in its simple view, with fewer controls.",
+          "caption": "Simple view"
+        },
+        {
+          "file": "images/guitar.png",
+          "alt": "Box Of Bass with guitar mode on.",
+          "caption": "Guitar mode"
+        },
+        {
+          "file": "images/phase.png",
+          "alt": "Box Of Bass with the phase view open.",
+          "caption": "Phase view"
+        }
+      ]
     }
   },
   "groups": {
