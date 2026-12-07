@@ -1117,65 +1117,133 @@
       "description": "Hourly: how the instance is set. The keys are listed in controls.json.",
       "group": "health",
       "props": {
-        "di_g": {},
-        "di_m": {},
+        "di_g": {
+          "control": "di_gain"
+        },
+        "di_m": {
+          "control": "di_mute"
+        },
         "di_pad": {},
-        "sub_g": {},
-        "sub_m": {},
+        "sub_g": {
+          "control": "sub_gain"
+        },
+        "sub_m": {
+          "control": "sub_mute"
+        },
         "sub_pad": {},
-        "lowcln1_g": {},
-        "lowcln1_m": {},
+        "lowcln1_g": {
+          "control": "lowcln1_gain"
+        },
+        "lowcln1_m": {
+          "control": "lowcln1_mute"
+        },
         "lowcln1_pad": {},
-        "lowcln2_g": {},
-        "lowcln2_m": {},
+        "lowcln2_g": {
+          "control": "lowcln2_gain"
+        },
+        "lowcln2_m": {
+          "control": "lowcln2_mute"
+        },
         "lowcln2_pad": {},
-        "lofx57_g": {},
-        "lofx57_m": {},
+        "lofx57_g": {
+          "control": "lofx57_gain"
+        },
+        "lofx57_m": {
+          "control": "lofx57_mute"
+        },
         "lofx57_pad": {},
-        "lofx57_fz": {},
-        "lofx57_ty": {},
-        "lofx421_g": {},
-        "lofx421_m": {},
+        "lofx57_fz": {
+          "control": "lofx57_fuzz"
+        },
+        "lofx57_ty": {
+          "control": "lofx57_drivetype"
+        },
+        "lofx421_g": {
+          "control": "lofx421_gain"
+        },
+        "lofx421_m": {
+          "control": "lofx421_mute"
+        },
         "lofx421_pad": {},
-        "lofx421_fz": {},
-        "lofx421_ty": {},
-        "lofxtwt_g": {},
-        "lofxtwt_m": {},
+        "lofx421_fz": {
+          "control": "lofx421_fuzz"
+        },
+        "lofx421_ty": {
+          "control": "lofx421_drivetype"
+        },
+        "lofxtwt_g": {
+          "control": "lofxtwt_gain"
+        },
+        "lofxtwt_m": {
+          "control": "lofxtwt_mute"
+        },
         "lofxtwt_pad": {},
-        "lofxtwt_fz": {},
-        "lofxtwt_ty": {},
-        "roomnear_g": {},
-        "roomnear_m": {},
+        "lofxtwt_fz": {
+          "control": "lofxtwt_fuzz"
+        },
+        "lofxtwt_ty": {
+          "control": "lofxtwt_drivetype"
+        },
+        "roomnear_g": {
+          "control": "roomnear_gain"
+        },
+        "roomnear_m": {
+          "control": "roomnear_mute"
+        },
         "roomnear_pad": {},
         "roomnear_src": {},
-        "roomfar_g": {},
-        "roomfar_m": {},
+        "roomfar_g": {
+          "control": "roomfar_gain"
+        },
+        "roomfar_m": {
+          "control": "roomfar_mute"
+        },
         "roomfar_pad": {},
         "roomfar_src": {},
         "eq_lshelf": {},
-        "eq_lshelf_f": {},
+        "eq_lshelf_f": {
+          "control": "eq_lshelf_freq"
+        },
         "eq_low": {},
-        "eq_low_f": {},
+        "eq_low_f": {
+          "control": "eq_low_freq"
+        },
         "eq_lomid": {},
-        "eq_lomid_f": {},
+        "eq_lomid_f": {
+          "control": "eq_lomid_freq"
+        },
         "eq_himid": {},
-        "eq_himid_f": {},
+        "eq_himid_f": {
+          "control": "eq_himid_freq"
+        },
         "eq_high": {},
-        "eq_high_f": {},
+        "eq_high_f": {
+          "control": "eq_high_freq"
+        },
         "eq_hshelf": {},
-        "eq_hshelf_f": {},
+        "eq_hshelf_f": {
+          "control": "eq_hshelf_freq"
+        },
         "drive_amt": {},
         "drive_rel": {},
-        "drive_sus": {},
+        "drive_sus": {
+          "control": "drive_sustain"
+        },
         "drive_imp": {},
         "fx_sat": {},
         "feel": {},
         "tone": {},
-        "in_g": {},
-        "out_g": {},
+        "in_g": {
+          "control": "in_gain"
+        },
+        "out_g": {
+          "control": "out_gain"
+        },
         "glue": {},
         "width": {},
-        "guitar": {},
+        "guitar": {
+          "control": "guitar_mode"
+        },
         "input_src": {},
         "link": {},
         "analyzer": {},
